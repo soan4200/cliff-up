@@ -1,0 +1,164 @@
+/* 휴대폰 세로 화면 기준. 넓은 화면에서는 가운데에 휴대폰 폭으로 보여 준다. */
+:root {
+  --bg: #0d1b2a; --bg2: #16324a; --panel: #152a3e; --panel2: #223d57; --line: #2f506e;
+  --fg: #e8eef5; --muted: #9fb3c7; --gold: #ffd65a; --bad: #ff9a8a; --good: #86e39e;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%); color: var(--fg);
+  font: 14px/1.4 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  user-select: none; -webkit-user-select: none; overflow: hidden; touch-action: manipulation;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+small { color: var(--muted); font-weight: 400; }
+
+#select, #play {
+  width: 100%; max-width: 480px; height: 100%; margin: 0 auto;
+  padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+
+/* ── 캐릭터 선택 ── */
+#select { display: flex; flex-direction: column; justify-content: safe center; padding-block: 14px; overflow-y: auto; }
+#select h1 { font-size: 34px; margin: 0; text-align: center; letter-spacing: .04em; text-shadow: 0 3px 0 #0a1622; }
+.sub { color: var(--muted); margin: 4px 0 14px; font-size: 14px; text-align: center; }
+.sub.small { font-size: 12px; margin: 12px 0 0; opacity: .7; }
+#levels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+#levels button { padding: 10px; border-radius: 12px; background: #172b3f; border: 2px solid var(--line); font-size: 16px; font-weight: 800; color: var(--muted); }
+#levels button.on { background: #2d506f; border-color: var(--gold); color: #fff; }
+#levels p { grid-column: 1 / 3; margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+#cards { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+#status { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #0f2032; border: 1px solid var(--line); margin-bottom: 12px; font-size: 14px; }
+#status .hearts { color: #ff7a66; letter-spacing: 2px; }
+#status .hearts s { color: #2c4660; text-decoration: none; }
+#status .gold { color: var(--gold); font-size: 16px; }
+#map { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#map button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 0 10px; align-items: center; text-align: left; padding: 9px 12px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--a) -40%, #172b3f 55%); border: 2px solid var(--line); min-height: 58px; }
+#map button:hover, #map button:active { border-color: var(--gold); }
+#map button b { grid-row: 1 / 3; font-size: 26px; font-weight: 800; min-width: 30px; text-align: center; text-shadow: 0 2px 0 #0a1622; }
+#map button small { font-size: 12px; color: #d5e0ea; }
+#map button .st { font-size: 15px; color: var(--gold); letter-spacing: 1px; }
+#map button .st s { color: #3a4c60; text-decoration: none; }
+#map button.locked { opacity: .45; }
+#map button.locked .st { color: var(--muted); font-size: 12px; letter-spacing: 0; }
+#shopBtn { width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #3a2f0e; border: 1px solid var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; }
+#shopBtn b { color: var(--gold); }
+#shopBtn span { font-size: 12px; color: #d5e0ea; }
+.shopRow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.shopRow canvas { width: 36px; height: 36px; flex: none; }
+.shopRow span { flex: 1; min-width: 0; font-size: 15px; }
+.shopRow em { font-style: normal; color: var(--gold); font-weight: 700; }
+.shopRow small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.shopRow button { flex: none; padding: 10px 14px; border-radius: 12px; background: #8a6d16; border: 1px solid var(--gold); font-weight: 700; font-size: 15px; }
+.shopRow button:disabled { opacity: .35; }
+#testBtns button:nth-child(3) { grid-column: 1 / -1; }
+#testBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+#testBtns button { padding: 8px; border-radius: 10px; background: transparent; border: 1px dashed var(--line); color: var(--muted); font-size: 12px; }
+#items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#items button { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; min-height: 44px; border-radius: 12px; background: #1b3349; border: 1px solid #38607f; text-align: left; }
+#items canvas { width: 36px; height: 36px; flex: none; }
+#items span { display: flex; flex-direction: column; min-width: 0; }
+#items b { font-size: 13px; line-height: 1.15; white-space: nowrap; }
+#items i { font-style: normal; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#items .cnt { position: absolute; top: -5px; right: -3px; min-width: 24px; padding: 1px 5px; border-radius: 999px; background: var(--gold); color: #33270a; font-size: 12px; font-weight: 800; text-align: center; }
+#items button.armed { background: #5d4d18; border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+#items button.armed i { color: #ffe9a8; }
+#items button.empty { opacity: .45; }
+#items button.empty .cnt { background: #3a4c60; color: var(--muted); }
+.card {
+  display: grid; grid-template-columns: 104px 1fr; gap: 0 12px; align-items: center; width: 100%; text-align: left;
+  padding: 10px; border-radius: 16px; background: linear-gradient(180deg, var(--panel2), #172b3f); border: 2px solid var(--line);
+  transition: transform .1s, border-color .1s;
+}
+.card:hover, .card:active { border-color: var(--c); transform: scale(1.01); }
+.card canvas { width: 104px; height: 130px; border-radius: 10px; display: block; }
+.card h3 { margin: 0; font-size: 19px; color: var(--c); }
+.card .tag { color: #c5d4e2; font-size: 13px; margin-bottom: 6px; }
+.card .reach { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.card .reach span { flex: 1; background: #0f2032; border-radius: 8px; padding: 4px 8px; font-size: 11px; color: var(--muted); }
+.card .reach b { display: block; font-size: 13px; color: #fff; }
+.card .sk { font-size: 12px; color: var(--muted); border-left: 3px solid var(--c); padding-left: 8px; }
+.card .sk b { color: #fff; }
+
+/* ── 플레이 ── */
+#play { display: flex; flex-direction: column; gap: 6px; padding-block: 8px; }
+#hud { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.hudTop { display: flex; align-items: center; gap: 8px; }
+#charName { font-size: 17px; font-weight: 800; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#charName small { font-size: 12px; margin-left: 6px; }
+#gapChip { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #0f2a40; border: 1px solid #2e6f9c; color: #a8dcff; white-space: nowrap; }
+#gapChip.warn { background: #4a1f22; border-color: #ff7a66; color: var(--bad); animation: pulse .7s infinite alternate; }
+@keyframes pulse { to { transform: scale(1.06); } }
+#hintBtn { height: 32px; padding: 0 12px; border-radius: 999px; background: #123a56; border: 1px solid #6cc7ff; color: #bfe6ff; font-weight: 700; font-size: 13px; flex: none; white-space: nowrap; }
+#helpBtn { width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line); font-weight: 800; font-size: 16px; flex: none; }
+
+.gauges { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.gl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+.gl span { color: var(--muted); font-variant-numeric: tabular-nums; }
+#pumpBar { height: 14px; background: #0a1826; border-radius: 7px; overflow: hidden; border: 1px solid #25425c; }
+#pumpFill { display: block; height: 100%; width: 0; border-radius: 7px; background: linear-gradient(90deg, #62d58a, #f4d54e 55%, #ff6a55); background-size: 220px 100%; transition: width .25s; }
+#skin { display: flex; gap: 3px; height: 14px; }
+#skin i { flex: 1; border-radius: 6px 6px 4px 4px; background: linear-gradient(180deg, #ffd9bd, #f0b08d); border: 1px solid #b97a5a; transition: all .2s; }
+#skin i.gone { background: #1a2c3d; border-color: #25425c; }
+
+.acts { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
+.acts button {
+  display: flex; flex-direction: column; align-items: flex-start; min-height: 46px; justify-content: center;
+  padding: 6px 12px; border-radius: 12px; background: #24415c; border: 1px solid #38607f; text-align: left;
+}
+.acts button b { font-size: 15px; line-height: 1.15; }
+.acts button span { font-size: 11px; color: var(--muted); }
+button.skill { border-color: #d7a82e; background: #4a3d19; }
+button.skill.armed { background: #8a6d16; box-shadow: 0 0 0 2px var(--gold); }
+button.skill.used { opacity: .5; }
+
+#stageWrap { flex: 1; min-height: 0; position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px #0009; }
+canvas#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hint {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 9px 12px; border-radius: 12px;
+  background: #0b1826e6; border: 1px solid #ffffff2a; font-size: 13px; text-align: center; pointer-events: none;
+  opacity: 0; transition: opacity .12s;
+}
+#hint.show { opacity: 1; }
+#hint b { color: var(--gold); }
+#hint .bad { color: var(--bad); }
+#hint .go { display: block; margin-top: 2px; color: #fff; font-weight: 700; }
+
+/* ── 아래에서 올라오는 창 (기술 설명, 도움말) ── */
+#sheet { position: fixed; inset: 0; background: #06101ab3; display: none; align-items: flex-end; justify-content: center; z-index: 20; }
+#sheet.show { display: flex; }
+#sheetBox {
+  width: 100%; max-width: 480px; max-height: 88%; overflow-y: auto; background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 2px solid #38607f; border-bottom: 0; border-radius: 20px 20px 0 0;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+#sheetBox .eyebrow { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+#sheetBox h3 { margin: 2px 0 6px; font-size: 22px; }
+#sheetBox p { margin: 0 0 8px; color: #d5e0ea; font-size: 15px; }
+#sheetBox p.note { font-size: 13px; color: var(--muted); }
+#sheetBox .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+#sheetBox .btns.one { grid-template-columns: 1fr; }
+#sheetBox .btns button { padding: 12px; border-radius: 12px; background: #24415c; border: 1px solid #38607f; font-size: 15px; font-weight: 700; }
+#sheetBox .btns button.skill { background: #8a6d16; border-color: var(--gold); }
+#sheetBox ul { margin: 0 0 10px; padding-left: 18px; color: #d5e0ea; font-size: 13px; }
+#sheetBox li { margin-bottom: 3px; }
+.legend { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 8px; }
+.legend div { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.legend canvas { width: 46px; height: 32px; flex: none; }
+.legend b { margin-left: auto; color: var(--gold); }
+
+/* ── 결과 ── */
+#overlay { position: fixed; inset: 0; background: #06101acc; display: none; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+#overlay.show { display: flex; }
+#overlayBox { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 2px solid #38607f; border-radius: 20px; padding: 20px 24px 22px; text-align: center; width: 100%; max-width: 360px; box-shadow: 0 20px 60px #000a; }
+#overlayBox h2 { font-size: 28px; margin: 4px 0 6px; }
+#overlayBox p { color: #b4c5d6; margin: 0 0 16px; white-space: pre-line; }
+#overBtns { display: flex; flex-direction: column; gap: 8px; }
+#overBtns button { padding: 12px; border-radius: 12px; background: #24415c; border: 1px solid #38607f; font-size: 15px; font-weight: 700; }
+#overBtns button.next { background: #2f7d4a; border-color: #7be08a; font-size: 17px; padding: 14px; }
+#overBtns button.skill { background: #4a3d19; border-color: #d7a82e; }
+pre { white-space: pre-wrap; padding: 20px; user-select: text; overflow: auto; height: 100%; margin: 0; }
+@media (prefers-reduced-motion: reduce) { #gapChip.warn { animation: none; } }

@@ -1,0 +1,16 @@
+{
+  "name": "절벽 위로",
+  "short_name": "절벽 위로",
+  "description": "아래에서 차오른다. 홀드를 골라 정상까지 올라가자.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1a2a",
+  "theme_color": "#0b1a2a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>절벽 위로</title>
+<meta name="theme-color" content="#0b1a2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="절벽 위로">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</head>
+<body>
+
+<!-- 캐릭터 선택 -->
+<div id="select">
+  <h1>절벽 위로</h1>
+  <p class="sub">아래에서 차오른다. 홀드를 골라 정상까지 올라가자.</p>
+  <div id="status"><div id="lives"></div><div id="starTotal"></div></div>
+  <div id="map"></div>
+  <button id="shopBtn"></button>
+  <p class="sub small" id="mapNote"></p>
+  <div id="testBtns"><button id="openAll"></button><button id="fillLives">시험용: 도전 횟수 채우기</button><button id="addStars">시험용: 별 +10</button></div>
+</div>
+
+<!-- 플레이 -->
+<div id="play" hidden>
+  <div id="hud">
+    <div class="hudTop">
+      <div id="charName"></div>
+      <div id="gapChip"></div>
+      <button id="hintBtn">힌트 3</button>
+      <button id="helpBtn" aria-label="도움말과 메뉴">?</button>
+    </div>
+    <div class="gauges">
+      <div class="g"><div class="gl"><b>펌핑</b><span id="pumpTxt"></span></div><div id="pumpBar"><i id="pumpFill"></i></div></div>
+    </div>
+    <div class="acts">
+      <button id="skillBtn" class="skill"><b id="skillName"></b><span id="skillState"></span></button>
+      <button id="restBtn"><b>쉬기</b><span id="restTxt"></span></button>
+    </div>
+    <div id="items"></div>
+  </div>
+  <div id="stageWrap">
+    <canvas id="view"></canvas>
+    <div id="hint"></div>
+  </div>
+</div>
+
+<!-- 기술 설명 / 도움말 -->
+<div id="sheet"><div id="sheetBox"></div></div>
+
+<!-- 결과 -->
+<div id="overlay">
+  <div id="overlayBox">
+    <canvas id="stars" width="240" height="80"></canvas>
+    <h2 id="overTitle"></h2>
+    <p id="overText"></p>
+    <div id="overBtns">
+      <button id="nextBtn" class="next">다음 절벽으로</button>
+      <button id="retryBtn">다시 도전</button>
+      <button id="charBtn">지도로</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/logic.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
